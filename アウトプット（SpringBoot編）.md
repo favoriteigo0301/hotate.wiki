@@ -82,8 +82,8 @@ https://qiita.com/ot-aoyagi/items/d2bfbff219c592822d53
 
 sonarqubeの使い方
 ```
-    ./gradlew sonarqube \
-            -Dsonar.projectKey=sample\
-            -Dsonar.host.url=http://localhost:9000/sonar \
-            -Dsonar.login=a0610c0cec3363637a637fc91bd67fc9bff8cf2b
+./gradlew sonarqube \
+-Dsonar.projectKey=sample\
+-Dsonar.host.url=http://localhost:9000/sonar \
+-Dsonar.login=a0610c0cec3363637a637fc91bd67fc9bff8cf2b
 ```
