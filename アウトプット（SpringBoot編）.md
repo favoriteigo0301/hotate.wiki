@@ -23,34 +23,7 @@
  #### コード設定  
  1.build.gradleに```bootRun {sourceResources sourceSets.main}```を設定する  
  2.application.propertiesに```spring.thymeleaf.cache = false```を設定する
- 
-### Gradleからのflyway  
- #### build.gradleに追記
- 1.flywayを使用できるようにする  
-  ```plugins { id 'org.flywaydb.flyway' version '7.4.0'}```  
-  ```dependencies {compile group: 'org.flywaydb', name: 'flyway-core', version: '7.4.0'}```  
- 2.データベース情報を設定する  
-  ```
-    flyway {  
-      url = 'jdbc:mariadb://localhost:3306/hotate'  
-      user = 'favopg'  
-      password = 'sakura0301'  
-    }  
-  ```  
- #### SQLファイル名の命名規則  
- ```V<Version(数値)>__<Description（ドキュメント名）>.sql```  
- 例：V2_1__create_table.sql
-
- #### flywayコマンド（よく使用するもの）  
- 1.```gradle flywayInfo```  
- マイグレーションがどのバージョンまで実行されているかの情報が表示される  
- 
- 2.```gradle flywayMigrate```  
- マイグレーションを実行する  
-
- 3.```gradle flywayClean```  
- テーブルを全削除する
- 
+  
 ### lomboc使用時の注意点
 以下の記事を参考にすると良い
 https://qiita.com/extra-wasabi-jp/items/702b5a1c4358c8e41667
