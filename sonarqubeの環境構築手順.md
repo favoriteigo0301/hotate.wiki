@@ -18,3 +18,11 @@ sonarqubeはjavaの静的コード解析ツールなので、javaは基本入っ
 ログイン画面が表示されたら成功、以下を入力するとログイン可能  
 ログインID：admin  
 パスワード：admin
+
+### 5.gradleプロジェクトをsonarqubeに反映
+```
+/gradlew sonarqube \
+-Dsonar.projectKey=sample\
+-Dsonar.host.url=http://localhost:9000/sonar \
+-Dsonar.login=a0610c0cec3363637a637fc91bd67fc9bff8cf2b
+```
