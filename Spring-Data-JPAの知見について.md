@@ -7,11 +7,10 @@
 * where区といった単一条件を使用する場合はインターフェイスに命名規則に沿ったメソッド名を使用することで実現可能。↓↓↓参考記事
   * [【Spring Data JPA】自動実装されるメソッドの命名ルール](https://qiita.com/shindo_ryo/items/af7d12be264c2cc4b252)
 
-* where区といった複数条件を使用する場合はSpecificationAPIを使用することで実現可能
-  * SpecificationAPIを使用する場合は↓↓↓の記事を参考にすると良い
-    [JPA Specificationで複数キーワードによる絞り込み検索](https://qiita.com/ibara1454/items/7d65d75a910dced33b50)
+* where区といった複数条件を使用する場合はSpecificationAPIを使用することで実現可能↓↓↓参考記事  
+  * [JPA Specificationで複数キーワードによる絞り込み検索](https://qiita.com/ibara1454/items/7d65d75a910dced33b50)
 
-* @QueryにJPQLを記載した上で独自メソッドを用意することで実現可能
+* @QueryにJPQLを記載した上で独自メソッドを用意することで実現可能  
 　* 上記２つのほうが優れているのでほとんど使用しないかと思われます。
 
 ### テーブルアクセスが複数の場合
@@ -23,3 +22,10 @@
 where (:バインド変数 is null or エンティティ名.カラム名 = :バインド変数)
 ```   
 上記のように記載することで「null」の場合は条件から外すことができる
+
+### トランザクション管理について
+* リポジトリにアクセスするクラスに```@Transactional```をつけることによってトランザクション管理ができる  
+  * デフォルトではRuntimeExceptionを継承したExceptionをスローした場合のみロールバックが適用される。  
+    * リポジトリにアクセスするクラスでExceptionをスローしないとロールバックされないので注意が必要。  
+    * ```@Transactional(rollbakcFor = Exception.class)```と記述することでException.classを継承したExceptionでもロールバックが適用できるようになる  
+    *  ただ、SpringフレームワークではRuntimeExceptionを継承するExceptionが大半なので、独自例外を設計するときにExceptionを継承するのは微妙な感じもする。       
