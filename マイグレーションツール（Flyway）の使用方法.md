@@ -6,7 +6,7 @@
 
 ### 手順１
 build.gradleに以下を追加する
-```
+```gradle:gradle.build
 plugins { 
   id 'org.flywaydb.flyway' version '7.4.0'
 }
