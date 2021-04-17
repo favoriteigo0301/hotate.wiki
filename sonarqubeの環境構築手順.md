@@ -21,8 +21,8 @@ sonarqubeはjavaの静的コード解析ツールなので、javaは基本入っ
 
 ### 5.gradleプロジェクトをsonarqubeに反映
 ```
-/gradlew sonarqube \
--Dsonar.projectKey=sample\
--Dsonar.host.url=http://localhost:9000/sonar \
--Dsonar.login=a0610c0cec3363637a637fc91bd67fc9bff8cf2b
+./gradlew sonarqube \
+  -Dsonar.projectKey=sample2 \
+  -Dsonar.host.url=http://localhost:9000/sonar \
+  -Dsonar.login=1cdb24917b6392f537426e4c356dac6ae3c0a0c3
 ```
